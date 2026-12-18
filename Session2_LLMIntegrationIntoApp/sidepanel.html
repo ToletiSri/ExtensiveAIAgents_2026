@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeSignal AI - TradingView LLM Bot</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="brand-icon" />
+        <div>
+          <h1>TradeSignal AI</h1>
+          <p class="subtitle" id="headerConfigSummary">Gemini 2.5 Flash &bull; Paper Trading</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnReadActiveTv" class="btn btn-secondary btn-sm" title="Read symbol & price from your currently active TradingView tab">
+          Read TV Tab
+        </button>
+        <button id="btnToggleSettings" class="btn btn-secondary btn-sm">
+          Settings
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Settings Panel -->
+    <section id="settingsPanel" class="card settings-panel hidden">
+      <div class="card-header">
+        <h2>Settings &amp; Connections</h2>
+        <span id="envKeyBadge" class="badge badge-muted">Checking .env...</span>
+      </div>
+
+      <!-- Gemini API Key & Model/Strategy Config -->
+      <div class="settings-subsection">
+        <div class="form-grid">
+          <label class="field">
+            <span>Gemini API Key (Optional Override)</span>
+            <input id="inputGeminiKey" type="password" placeholder="Auto-read from .env or paste AIza..." autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Gemini Model</span>
+            <select id="selectModel"></select>
+          </label>
+        </div>
+        <div class="form-grid" style="margin-top: 8px;">
+          <label class="field">
+            <span>Trading Strategy</span>
+            <select id="selectStrategy"></select>
+          </label>
+          <label class="field">
+            <span>Broker Account Platform</span>
+            <select id="selectBroker">
+              <option value="paper">Paper Trading (Local Simulation)</option>
+              <option value="zerodha_kite">Zerodha Kite</option>
+              <option value="groww">Groww</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Broker Account Connection UI -->
+      <div id="brokerConnectBox" class="broker-box hidden">
+        <div class="card-header" style="margin-bottom: 6px;">
+          <span class="group-label" style="margin: 0;">Broker Account Connection (Frontend Preview)</span>
+          <span id="brokerStatusBadge" class="badge badge-muted">Disconnected</span>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span id="brokerUserIdLabel">Client / User ID</span>
+            <input id="inputBrokerUserId" type="text" placeholder="e.g. AB1234" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>API Key / Access Token</span>
+            <input id="inputBrokerToken" type="password" placeholder="Broker API key / session token" autocomplete="off" />
+          </label>
+        </div>
+        <div class="broker-actions">
+          <button id="btnConnectBroker" class="btn btn-accent btn-sm">Connect Broker Account</button>
+          <button id="btnDisconnectBroker" class="btn btn-secondary btn-sm hidden">Disconnect</button>
+          <span class="hint-text">Stores session preview locally; live order dispatch requires OAuth backend proxy.</span>
+        </div>
+      </div>
+
+      <div class="toggles-list">
+        <label class="checkbox-row">
+          <input id="chkSyncTvTab" type="checkbox" checked />
+          <span>Sync/Open TradingView tab on ticker click (reads live DOM price)</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="chkAutoAnalyze" type="checkbox" checked />
+          <span>Auto-stream Gemini JSON immediately after fetching price</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="chkNativeSchema" type="checkbox" checked />
+          <span>Use Gemini native <code>responseSchema</code> enforcement</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="chkDemoRetry" type="checkbox" />
+          <span>Demo Mode: force Attempt 1 schema error to showcase 1-retry</span>
+        </label>
+      </div>
+
+      <div class="settings-footer">
+        <button id="btnSaveSettings" class="btn btn-primary btn-sm">Save Settings</button>
+        <span id="settingsSavedMsg" class="status-text"></span>
+      </div>
+    </section>
+
+    <!-- Editable Watchlist Section -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Watchlist</h2>
+        <div class="header-actions">
+          <span id="watchlistCountBadge" class="badge badge-muted">0 tickers</span>
+          <button id="btnResetWatchlist" class="btn btn-secondary btn-xs" title="Restore default stocks &amp; crypto">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="watchlist-group">
+        <div class="group-label">Stocks (US &amp; NSE)</div>
+        <div id="stocksList" class="chip-grid"></div>
+      </div>
+      <div class="watchlist-group">
+        <div class="group-label">Crypto (Binance / TradingView)</div>
+        <div id="cryptoList" class="chip-grid"></div>
+      </div>
+
+      <form id="addTickerForm" class="add-ticker-row">
+        <input id="inputNewTicker" type="text" placeholder="Add ticker (e.g. GOOGL, INFY, DOGE)" maxlength="24" />
+        <select id="selectTickerExchange">
+          <option value="NASDAQ">Stock (NASDAQ)</option>
+          <option value="NYSE">Stock (NYSE)</option>
+          <option value="NSE">Stock (NSE)</option>
+          <option value="BINANCE">Crypto (BINANCE)</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+      </form>
+    </section>
+
+    <!-- Live Market Snapshot (Kept clean as requested) -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Market Snapshot</h2>
+        <span id="marketSourceBadge" class="badge badge-muted">Waiting for selection</span>
+      </div>
+      <div id="marketSnapshot" class="market-grid">
+        <div class="empty-state">Click a stock or crypto above to fetch live TradingView pricing.</div>
+      </div>
+      <div class="market-actions">
+        <button id="btnAnalyze" class="btn btn-primary" disabled>
+          Analyze &amp; Stream JSON
+        </button>
+        <a id="linkOpenTv" class="btn btn-secondary hidden" target="_blank" rel="noreferrer">
+          Open on TradingView
+        </a>
+      </div>
+    </section>
+
+    <!-- Streaming & Schema Validation Output -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Streaming LLM JSON Output</h2>
+        <span id="validationBadge" class="badge badge-muted">Idle</span>
+      </div>
+
+      <div id="retryAlert" class="alert alert-warn hidden"></div>
+
+      <div class="telemetry-row" id="telemetryRow">
+        <div class="metric"><span>Attempts</span><strong id="metricAttempts">-</strong></div>
+        <div class="metric"><span>Latency</span><strong id="metricLatency">-</strong></div>
+        <div class="metric"><span>Tokens</span><strong id="metricTokens">-</strong></div>
+        <div class="metric"><span>Cost</span><strong id="metricCost">-</strong></div>
+      </div>
+
+      <pre id="streamConsole" class="stream-console">Select a ticker and click "Analyze &amp; Stream JSON" to start streaming...</pre>
+    </section>
+
+    <!-- Parsed Trade Signal Card -->
+    <section id="signalCard" class="card hidden">
+      <div class="card-header">
+        <h2>Validated Trade Signal</h2>
+        <span id="signalActionBadge" class="badge">HOLD</span>
+      </div>
+      <div id="signalSummary" class="signal-summary"></div>
+      <div class="market-actions">
+        <button id="btnExecuteOrder" class="btn btn-accent">
+          Simulate Broker Order
+        </button>
+      </div>
+    </section>
+
+    <!-- Execution & Run Log -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Execution &amp; Run Log</h2>
+        <button id="btnClearLog" class="btn btn-secondary btn-xs">Clear</button>
+      </div>
+      <div id="executionLog" class="log-list">
+        <div class="empty-state">No simulated orders or runs recorded yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

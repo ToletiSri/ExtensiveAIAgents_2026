@@ -1,0 +1,242 @@
+[
+  {
+    "id": "task_01_aapl_breakout",
+    "marketData": {
+      "symbol": "AAPL",
+      "tvSymbol": "NASDAQ:AAPL",
+      "assetType": "stock",
+      "currency": "USD",
+      "price": 228.5,
+      "changePct": 1.42,
+      "high": 229.8,
+      "low": 225.1,
+      "volume": 48200000,
+      "rsi": 61.4,
+      "ema20": 224.2,
+      "sma50": 219.8,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "momentum_breakout",
+      "name": "Momentum Breakout",
+      "description": "Enter trend continuation when price shows strong upward/downward momentum with volume."
+    },
+    "brokerTarget": "paper"
+  },
+  {
+    "id": "task_02_nvda_ema",
+    "marketData": {
+      "symbol": "NVDA",
+      "tvSymbol": "NASDAQ:NVDA",
+      "assetType": "stock",
+      "currency": "USD",
+      "price": 138.2,
+      "changePct": 2.85,
+      "high": 139.5,
+      "low": 134.0,
+      "volume": 195000000,
+      "rsi": 67.8,
+      "ema20": 132.4,
+      "sma50": 126.1,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "ema_crossover",
+      "name": "EMA Crossover",
+      "description": "Evaluate short-term EMA vs SMA trend alignment for swing entries."
+    },
+    "brokerTarget": "paper"
+  },
+  {
+    "id": "task_03_tsla_reversion",
+    "marketData": {
+      "symbol": "TSLA",
+      "tvSymbol": "NASDAQ:TSLA",
+      "assetType": "stock",
+      "currency": "USD",
+      "price": 244.1,
+      "changePct": -3.15,
+      "high": 253.0,
+      "low": 242.5,
+      "volume": 88400000,
+      "rsi": 34.2,
+      "ema20": 256.4,
+      "sma50": 249.0,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "rsi_mean_reversion",
+      "name": "RSI Mean Reversion",
+      "description": "Look for oversold bounces or overbought pullbacks relative to short-term moving averages."
+    },
+    "brokerTarget": "paper"
+  },
+  {
+    "id": "task_04_msft_scalp",
+    "marketData": {
+      "symbol": "MSFT",
+      "tvSymbol": "NASDAQ:MSFT",
+      "assetType": "stock",
+      "currency": "USD",
+      "price": 422.75,
+      "changePct": 0.35,
+      "high": 424.9,
+      "low": 420.1,
+      "volume": 18900000,
+      "rsi": 51.0,
+      "ema20": 421.8,
+      "sma50": 419.5,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "volatility_scalp",
+      "name": "Volatility Scalp",
+      "description": "Tight stop-loss and take-profit intraday setup around daily high/low range."
+    },
+    "brokerTarget": "paper"
+  },
+  {
+    "id": "task_05_reliance_kite",
+    "marketData": {
+      "symbol": "RELIANCE",
+      "tvSymbol": "NSE:RELIANCE",
+      "assetType": "stock",
+      "currency": "INR",
+      "price": 1284.4,
+      "changePct": 1.15,
+      "high": 1291.0,
+      "low": 1269.5,
+      "volume": 9400000,
+      "rsi": 58.6,
+      "ema20": 1272.0,
+      "sma50": 1260.3,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "momentum_breakout",
+      "name": "Momentum Breakout",
+      "description": "Enter trend continuation when price shows strong upward/downward momentum with volume."
+    },
+    "brokerTarget": "zerodha_kite"
+  },
+  {
+    "id": "task_06_tcs_groww",
+    "marketData": {
+      "symbol": "TCS",
+      "tvSymbol": "NSE:TCS",
+      "assetType": "stock",
+      "currency": "INR",
+      "price": 4112.0,
+      "changePct": -0.82,
+      "high": 4158.0,
+      "low": 4098.0,
+      "volume": 2150000,
+      "rsi": 44.5,
+      "ema20": 4135.0,
+      "sma50": 4148.0,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "rsi_mean_reversion",
+      "name": "RSI Mean Reversion",
+      "description": "Look for oversold bounces or overbought pullbacks relative to short-term moving averages."
+    },
+    "brokerTarget": "groww"
+  },
+  {
+    "id": "task_07_btc_breakout",
+    "marketData": {
+      "symbol": "BTC",
+      "tvSymbol": "BINANCE:BTCUSDT",
+      "assetType": "crypto",
+      "currency": "USDT",
+      "price": 96420.5,
+      "changePct": 2.34,
+      "high": 97100.0,
+      "low": 93950.0,
+      "volume": 31200,
+      "rsi": 64.9,
+      "ema20": 93800.0,
+      "sma50": 90200.0,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "momentum_breakout",
+      "name": "Momentum Breakout",
+      "description": "Enter trend continuation when price shows strong upward/downward momentum with volume."
+    },
+    "brokerTarget": "paper"
+  },
+  {
+    "id": "task_08_sol_scalp",
+    "marketData": {
+      "symbol": "SOL",
+      "tvSymbol": "BINANCE:SOLUSDT",
+      "assetType": "crypto",
+      "currency": "USDT",
+      "price": 214.8,
+      "changePct": 4.12,
+      "high": 218.5,
+      "low": 205.2,
+      "volume": 4850000,
+      "rsi": 71.2,
+      "ema20": 203.1,
+      "sma50": 191.5,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "volatility_scalp",
+      "name": "Volatility Scalp",
+      "description": "Tight stop-loss and take-profit intraday setup around daily high/low range."
+    },
+    "brokerTarget": "paper"
+  },
+  {
+    "id": "task_09_bnb_ema",
+    "marketData": {
+      "symbol": "BNB",
+      "tvSymbol": "BINANCE:BNBUSDT",
+      "assetType": "crypto",
+      "currency": "USDT",
+      "price": 692.4,
+      "changePct": -1.05,
+      "high": 704.0,
+      "low": 688.0,
+      "volume": 612000,
+      "rsi": 47.3,
+      "ema20": 696.2,
+      "sma50": 684.0,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "ema_crossover",
+      "name": "EMA Crossover",
+      "description": "Evaluate short-term EMA vs SMA trend alignment for swing entries."
+    },
+    "brokerTarget": "paper"
+  },
+  {
+    "id": "task_10_eth_reversion",
+    "marketData": {
+      "symbol": "ETH",
+      "tvSymbol": "BINANCE:ETHUSDT",
+      "assetType": "crypto",
+      "currency": "USDT",
+      "price": 3420.0,
+      "changePct": -2.4,
+      "high": 3525.0,
+      "low": 3395.0,
+      "volume": 420000,
+      "rsi": 36.8,
+      "ema20": 3510.0,
+      "sma50": 3465.0,
+      "source": "TradingView Baseline Snapshot"
+    },
+    "strategy": {
+      "id": "rsi_mean_reversion",
+      "name": "RSI Mean Reversion",
+      "description": "Look for oversold bounces or overbought pullbacks relative to short-term moving averages."
+    },
+    "brokerTarget": "paper"
+  }
+]
