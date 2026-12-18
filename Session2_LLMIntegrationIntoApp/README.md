@@ -61,12 +61,14 @@ python eval/run_benchmark.py --models gemini-3.5-flash-lite gemini-3.8-flash
 
 ## Assignment 2 Benchmark Results Table
 
-> **Status:** Pending live API run with your `GEMINI_API_KEY`. Run `python eval/run_benchmark.py` above and paste the generated Markdown table below.
+> **Status:** Completed live API run on 2026-12-18 against the 10-task baseline set ([eval/baseline_tasks.json](eval/baseline_tasks.json)); detailed per-task output saved in `eval/results.json`.
 
 | Model | Tasks | Final Success Rate | 1st-Try Valid-JSON Rate | Avg Latency (ms) | P95 Latency (ms) | Total Cost (USD) |
 |---|---:|---:|---:|---:|---:|---:|
-| `gemini-3.5-flash-lite` | 10 | _run benchmark_ | _run benchmark_ | _run benchmark_ | _run benchmark_ | _run benchmark_ |
-| `gemini-3.8-flash` | 10 | _run benchmark_ | _run benchmark_ | _run benchmark_ | _run benchmark_ | _run benchmark_ |
+| `gemini-3.5-flash-lite` | 10 | 90.0% | 90.0% | 5212.5 | 8036 | $0.006688 |
+| `gemini-3.8-flash` | 10 | 100.0% | 100.0% | 21069.4 | 43215 | $0.010897 |
+
+*Takeaway:* `gemini-3.5-flash-lite` was ~4× faster (`5.2s` vs `21.1s` avg) and ~39% cheaper (`$0.006688` vs `$0.010897`), with 1 JSON syntax failure on `task_07_btc_breakout` (both initial and retry), while `gemini-3.8-flash` achieved `100.0%` valid JSON and schema compliance on the first attempt across all 10 tasks.
 
 ---
 
