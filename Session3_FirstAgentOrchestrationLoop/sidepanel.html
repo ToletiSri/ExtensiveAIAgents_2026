@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeSignal AI - Agent Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="brand-icon" />
+        <div>
+          <h1>TradeSignal AI</h1>
+          <p class="subtitle" id="headerConfigSummary">Python Agent Backend &bull; Paper Trading</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="backendStatusBadge" class="badge badge-muted">Checking backend...</span>
+        <button id="btnReadActiveTv" class="btn btn-secondary btn-sm" title="Read symbol &amp; price from your currently active TradingView tab">
+          Read TV Tab
+        </button>
+        <button id="btnToggleSettings" class="btn btn-secondary btn-sm">
+          Settings
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Settings Panel -->
+    <section id="settingsPanel" class="card settings-panel hidden">
+      <div class="card-header">
+        <h2>Settings &amp; Backend Connection</h2>
+        <span id="backendKeyBadge" class="badge badge-muted">Checking...</span>
+      </div>
+
+      <div class="settings-subsection">
+        <div class="form-grid">
+          <label class="field">
+            <span>Python Backend URL</span>
+            <input id="inputBackendUrl" type="text" placeholder="http://127.0.0.1:8000" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Max Agent Iterations</span>
+            <input id="inputMaxIterations" type="number" min="1" max="12" value="6" />
+          </label>
+        </div>
+        <div class="form-grid" style="margin-top: 8px;">
+          <label class="field">
+            <span>Gemini Model (runs in Python backend)</span>
+            <select id="selectModel"></select>
+          </label>
+          <label class="field">
+            <span>Trading Strategy (optional context)</span>
+            <select id="selectStrategy"></select>
+          </label>
+        </div>
+        <div class="form-grid" style="margin-top: 8px;">
+          <label class="field">
+            <span>Broker Account Platform</span>
+            <select id="selectBroker">
+              <option value="paper">Paper Trading (Local Simulation)</option>
+              <option value="zerodha_kite">Zerodha Kite</option>
+              <option value="groww">Groww</option>
+            </select>
+          </label>
+          <div class="field" style="justify-content: flex-end;">
+            <button id="btnCheckBackend" class="btn btn-secondary btn-sm" type="button">
+              Test Backend Connection
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Broker Account Connection UI -->
+      <div id="brokerConnectBox" class="broker-box hidden">
+        <div class="card-header" style="margin-bottom: 6px;">
+          <span class="group-label" style="margin: 0;">Broker Account Connection (Frontend Preview)</span>
+          <span id="brokerStatusBadge" class="badge badge-muted">Disconnected</span>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span id="brokerUserIdLabel">Client / User ID</span>
+            <input id="inputBrokerUserId" type="text" placeholder="e.g. AB1234" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>API Key / Access Token</span>
+            <input id="inputBrokerToken" type="password" placeholder="Broker API key / session token" autocomplete="off" />
+          </label>
+        </div>
+        <div class="broker-actions">
+          <button id="btnConnectBroker" class="btn btn-accent btn-sm">Connect Broker Account</button>
+          <button id="btnDisconnectBroker" class="btn btn-secondary btn-sm hidden">Disconnect</button>
+          <span class="hint-text">Stores session preview locally; live order dispatch requires OAuth backend proxy.</span>
+        </div>
+      </div>
+
+      <div class="toggles-list">
+        <label class="checkbox-row">
+          <input id="chkSyncTvTab" type="checkbox" checked />
+          <span>Sync/Open TradingView tab on ticker click (reads live DOM price)</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="chkIncludeSnapshot" type="checkbox" checked />
+          <span>Include selected Market Snapshot as optional context for the agent</span>
+        </label>
+      </div>
+
+      <div class="settings-footer">
+        <button id="btnSaveSettings" class="btn btn-primary btn-sm">Save Settings</button>
+        <span id="settingsSavedMsg" class="status-text"></span>
+      </div>
+    </section>
+
+    <!-- Editable Watchlist Section -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Watchlist</h2>
+        <div class="header-actions">
+          <span id="watchlistCountBadge" class="badge badge-muted">0 tickers</span>
+          <button id="btnResetWatchlist" class="btn btn-secondary btn-xs" title="Restore default stocks &amp; crypto">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="watchlist-group">
+        <div class="group-label">Stocks (US &amp; NSE)</div>
+        <div id="stocksList" class="chip-grid"></div>
+      </div>
+      <div class="watchlist-group">
+        <div class="group-label">Crypto (Binance / TradingView)</div>
+        <div id="cryptoList" class="chip-grid"></div>
+      </div>
+
+      <form id="addTickerForm" class="add-ticker-row">
+        <input id="inputNewTicker" type="text" placeholder="Add ticker (e.g. GOOGL, INFY, DOGE)" maxlength="24" />
+        <select id="selectTickerExchange">
+          <option value="NASDAQ">Stock (NASDAQ)</option>
+          <option value="NYSE">Stock (NYSE)</option>
+          <option value="NSE">Stock (NSE)</option>
+          <option value="BINANCE">Crypto (BINANCE)</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+      </form>
+    </section>
+
+    <!-- Live Market Snapshot -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Market Snapshot</h2>
+        <span id="marketSourceBadge" class="badge badge-muted">Waiting for selection</span>
+      </div>
+      <div id="marketSnapshot" class="market-grid">
+        <div class="empty-state">Click a stock or crypto above to fetch live TradingView pricing.</div>
+      </div>
+      <div class="market-actions">
+        <button id="btnAnalyzeWithAgent" class="btn btn-secondary btn-sm" disabled>
+          Analyze Selected Ticker with Agent
+        </button>
+        <a id="linkOpenTv" class="btn btn-secondary btn-sm hidden" target="_blank" rel="noreferrer">
+          Open on TradingView
+        </a>
+      </div>
+    </section>
+
+    <!-- Ask AI Trader Agent -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Ask AI Trader Agent</h2>
+        <button id="btnToggleTools" class="btn btn-secondary btn-xs" type="button">
+          Tools (0)
+        </button>
+      </div>
+
+      <div id="toolsDrawer" class="tools-drawer hidden"></div>
+
+      <textarea
+        id="inputAgentQuery"
+        class="agent-textarea"
+        rows="3"
+        placeholder="Ask anything requiring live quotes, news, price history, or exact math (e.g. Find recent news about NVDA and link each news date to the price movement on that date)..."
+      ></textarea>
+
+      <div class="quick-prompts">
+        <button type="button" class="prompt-chip" data-prompt="Find recent news about NVDA and link each news date to the price movement on that date.">
+          NVDA News &harr; Price
+        </button>
+        <button type="button" class="prompt-chip" data-prompt="Calculate the sum of the exponential values of the first 6 Fibonacci numbers.">
+          Fibonacci Exp Sum
+        </button>
+        <button type="button" class="prompt-chip" data-prompt="Fetch the live price and RSI for BTC, then calculate a 2:1 reward-to-risk target price assuming a 3% stop loss.">
+          BTC Quote + R:R
+        </button>
+        <button type="button" class="prompt-chip" data-prompt="Get live quotes for AAPL and MSFT and calculate which stock has the larger percentage move today.">
+          AAPL vs MSFT
+        </button>
+      </div>
+
+      <div class="market-actions">
+        <button id="btnRunAgent" class="btn btn-primary">
+          Run Agent Loop
+        </button>
+        <button id="btnStopAgent" class="btn btn-secondary hidden">
+          Stop
+        </button>
+        <button id="btnClearTrace" class="btn btn-secondary btn-sm">
+          Clear Output
+        </button>
+        <span class="hint-text">Ctrl+Enter to run</span>
+      </div>
+    </section>
+
+    <!-- Agent Reasoning Chain -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Agent Reasoning Chain</h2>
+        <span id="agentStatusBadge" class="badge badge-muted">Idle</span>
+      </div>
+
+      <div id="backendErrorAlert" class="alert alert-error hidden"></div>
+
+      <div class="telemetry-row">
+        <div class="metric"><span>Iterations</span><strong id="metricIterations">-</strong></div>
+        <div class="metric"><span>Tool Calls</span><strong id="metricToolCalls">-</strong></div>
+        <div class="metric"><span>Latency</span><strong id="metricLatency">-</strong></div>
+        <div class="metric"><span>Tokens / Cost</span><strong id="metricCost">-</strong></div>
+      </div>
+
+      <div id="reasoningSteps" class="steps-list">
+        <div class="empty-state">Enter a question above and click "Run Agent Loop" to see each LLM decision, tool call, and tool result live.</div>
+      </div>
+
+      <div id="finalAnswerCard" class="final-answer-card hidden">
+        <div class="group-label" style="margin-bottom: 4px;">Final Answer</div>
+        <div id="finalAnswerText" class="final-answer-text"></div>
+      </div>
+
+      <details id="historyDetails" class="history-details hidden">
+        <summary>Inspect Full Conversation History (Working Memory sent to LLM)</summary>
+        <pre id="historyConsole" class="stream-console"></pre>
+      </details>
+    </section>
+
+    <!-- Execution & Run Log -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Run History</h2>
+        <button id="btnClearLog" class="btn btn-secondary btn-xs">Clear</button>
+      </div>
+      <div id="executionLog" class="log-list">
+        <div class="empty-state">No agent runs recorded yet.</div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

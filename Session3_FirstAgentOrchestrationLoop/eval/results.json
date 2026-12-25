@@ -1,0 +1,252 @@
+{
+  "summaries": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "tasks": 10,
+      "success_rate_pct": 90.0,
+      "first_valid_json_pct": 90.0,
+      "avg_latency_ms": 5212.5,
+      "p95_latency_ms": 8036,
+      "total_in_tokens": 8885,
+      "total_out_tokens": 1609,
+      "total_cost_usd": 0.006688,
+      "records": [
+        {
+          "task_id": "task_01_aapl_breakout",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 8036,
+          "in_tokens": 792,
+          "out_tokens": 171,
+          "cost_usd": 0.0006651000000000001,
+          "first_error": null
+        },
+        {
+          "task_id": "task_02_nvda_ema",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 8127,
+          "in_tokens": 791,
+          "out_tokens": 160,
+          "cost_usd": 0.0006373,
+          "first_error": null
+        },
+        {
+          "task_id": "task_03_tsla_reversion",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 4993,
+          "in_tokens": 800,
+          "out_tokens": 168,
+          "cost_usd": 0.00066,
+          "first_error": null
+        },
+        {
+          "task_id": "task_04_msft_scalp",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 5175,
+          "in_tokens": 796,
+          "out_tokens": 170,
+          "cost_usd": 0.0006638,
+          "first_error": null
+        },
+        {
+          "task_id": "task_05_reliance_kite",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 4143,
+          "in_tokens": 799,
+          "out_tokens": 163,
+          "cost_usd": 0.0006472,
+          "first_error": null
+        },
+        {
+          "task_id": "task_06_tcs_groww",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 3308,
+          "in_tokens": 803,
+          "out_tokens": 170,
+          "cost_usd": 0.0006659000000000001,
+          "first_error": null
+        },
+        {
+          "task_id": "task_07_btc_breakout",
+          "first_valid": false,
+          "final_success": false,
+          "attempts": 2,
+          "latency_ms": 3279,
+          "in_tokens": 1717,
+          "out_tokens": 102,
+          "cost_usd": 0.0007701,
+          "first_error": "Invalid JSON syntax: Expecting value: line 5 column 13 (char 85)",
+          "final_error": "Invalid JSON syntax: Expecting property name enclosed in double quotes: line 6 column 21 (char 115)"
+        },
+        {
+          "task_id": "task_08_sol_scalp",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 6800,
+          "in_tokens": 795,
+          "out_tokens": 162,
+          "cost_usd": 0.0006435,
+          "first_error": null
+        },
+        {
+          "task_id": "task_09_bnb_ema",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 3363,
+          "in_tokens": 789,
+          "out_tokens": 172,
+          "cost_usd": 0.0006667,
+          "first_error": null
+        },
+        {
+          "task_id": "task_10_eth_reversion",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 4901,
+          "in_tokens": 803,
+          "out_tokens": 171,
+          "cost_usd": 0.0006684,
+          "first_error": null
+        }
+      ]
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "tasks": 10,
+      "success_rate_pct": 100.0,
+      "first_valid_json_pct": 100.0,
+      "avg_latency_ms": 21069.4,
+      "p95_latency_ms": 43215,
+      "total_in_tokens": 7969,
+      "total_out_tokens": 1312,
+      "total_cost_usd": 0.010897,
+      "records": [
+        {
+          "task_id": "task_01_aapl_breakout",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 43215,
+          "in_tokens": 792,
+          "out_tokens": 124,
+          "cost_usd": 0.001059,
+          "first_error": null
+        },
+        {
+          "task_id": "task_02_nvda_ema",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 8036,
+          "in_tokens": 791,
+          "out_tokens": 113,
+          "cost_usd": 0.0010170000000000001,
+          "first_error": null
+        },
+        {
+          "task_id": "task_03_tsla_reversion",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 5030,
+          "in_tokens": 800,
+          "out_tokens": 133,
+          "cost_usd": 0.0010987500000000001,
+          "first_error": null
+        },
+        {
+          "task_id": "task_04_msft_scalp",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 5245,
+          "in_tokens": 796,
+          "out_tokens": 121,
+          "cost_usd": 0.00105075,
+          "first_error": null
+        },
+        {
+          "task_id": "task_05_reliance_kite",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 5727,
+          "in_tokens": 799,
+          "out_tokens": 172,
+          "cost_usd": 0.0012442500000000001,
+          "first_error": null
+        },
+        {
+          "task_id": "task_06_tcs_groww",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 12150,
+          "in_tokens": 803,
+          "out_tokens": 142,
+          "cost_usd": 0.00113475,
+          "first_error": null
+        },
+        {
+          "task_id": "task_07_btc_breakout",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 7785,
+          "in_tokens": 801,
+          "out_tokens": 128,
+          "cost_usd": 0.00108075,
+          "first_error": null
+        },
+        {
+          "task_id": "task_08_sol_scalp",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 33612,
+          "in_tokens": 795,
+          "out_tokens": 128,
+          "cost_usd": 0.00107625,
+          "first_error": null
+        },
+        {
+          "task_id": "task_09_bnb_ema",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 31869,
+          "in_tokens": 789,
+          "out_tokens": 115,
+          "cost_usd": 0.001023,
+          "first_error": null
+        },
+        {
+          "task_id": "task_10_eth_reversion",
+          "first_valid": true,
+          "final_success": true,
+          "attempts": 1,
+          "latency_ms": 58025,
+          "in_tokens": 803,
+          "out_tokens": 136,
+          "cost_usd": 0.00111225,
+          "first_error": null
+        }
+      ]
+    }
+  ],
+  "markdown_table": "| Model | Tasks | Final Success Rate | 1st-Try Valid-JSON Rate | Avg Latency (ms) | P95 Latency (ms) | Total Cost (USD) |\n|---|---:|---:|---:|---:|---:|---:|\n| `gemini-3.5-flash-lite` | 10 | 90.0% | 90.0% | 5212.5 | 8036 | $0.006688 |\n| `gemini-3.8-flash` | 10 | 100.0% | 100.0% | 21069.4 | 43215 | $0.010897 |"
+}
